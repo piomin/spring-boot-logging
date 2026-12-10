@@ -82,9 +82,9 @@ public class MainControllerTests {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
 
-        MultiValueMap<String, Integer> map = new LinkedMultiValueMap<>();
-        map.add("id", 1);
-        HttpEntity<MultiValueMap<String, Integer>> entity = new HttpEntity<>(map, headers);
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("id", "1");
+        HttpEntity<MultiValueMap<String, String>> entity = new HttpEntity<>(map, headers);
 
         ResponseEntity<String> res = testRestTemplate.exchange("/test/req-param", HttpMethod.POST, entity, String.class);
         assertNotNull(res);
