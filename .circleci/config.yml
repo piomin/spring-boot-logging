@@ -98,6 +98,18 @@ workflows:
       - maven/test:
           executor: machine_executor_amd64
           verify_dependencies: false
+          post-steps:
+            - run:
+                name: Collect Maven test reports
+                command: |
+                  mkdir -p ~/test-results/junit
+                  find . -type f -path "*/target/surefire-reports/TEST-*.xml" | while read -r f; do
+                    module=$(echo "$f" | sed 's#^\./##; s#/target/surefire-reports/.*##; s#/#_#g')
+                    cp "$f" ~/test-results/junit/"${module}-$(basename "$f")"
+                  done
+                when: always
+            - store_test_results:
+                path: ~/test-results
       - analyze:
           context: SonarCloud
   release:

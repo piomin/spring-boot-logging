@@ -24,8 +24,6 @@ import java.util.Objects;
 public class SpringLoggingFilter extends OncePerRequestFilter {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SpringLoggingFilter.class);
-    private static final String REQUEST_ID_HEADER = "X-Request-ID";
-    private static final String CORRELATION_ID_HEADER = "X-Correlation-ID";
     private static final String OPERATION_NAME_MDC_KEY = "X-Operation-Name";
 
     private final UniqueIDGenerator generator;
@@ -59,8 +57,8 @@ public class SpringLoggingFilter extends OncePerRequestFilter {
             final SpringRequestWrapper wrappedRequest = new SpringRequestWrapper(request);
             loggingPrinter.printRequest(wrappedRequest);
             final SpringResponseWrapper wrappedResponse = new SpringResponseWrapper(response);
-            wrappedResponse.setHeader(REQUEST_ID_HEADER, MDC.get(REQUEST_ID_HEADER));
-            wrappedResponse.setHeader(CORRELATION_ID_HEADER, MDC.get(CORRELATION_ID_HEADER));
+            wrappedResponse.setHeader(generator.getRequestIdHeaderName(), MDC.get(generator.getRequestIdHeaderName()));
+            wrappedResponse.setHeader(generator.getCorrelationIdHeaderName(), MDC.get(generator.getCorrelationIdHeaderName()));
 
             try {
                 chain.doFilter(wrappedRequest, wrappedResponse);

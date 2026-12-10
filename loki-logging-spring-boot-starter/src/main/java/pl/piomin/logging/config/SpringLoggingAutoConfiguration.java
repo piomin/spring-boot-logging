@@ -57,7 +57,7 @@ public class SpringLoggingAutoConfiguration {
     @Bean
     @ConditionalOnBean
     public RestTemplate existingRestTemplate(final RestTemplate restTemplate) {
-        List<ClientHttpRequestInterceptor> interceptorList = new ArrayList<ClientHttpRequestInterceptor>();
+        List<ClientHttpRequestInterceptor> interceptorList = new ArrayList<>(restTemplate.getInterceptors());
         interceptorList.add(new RestClientSetHeaderInterceptor());
         restTemplate.setInterceptors(interceptorList);
         return restTemplate;

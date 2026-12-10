@@ -7,14 +7,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
-import org.springframework.http.*;
-import org.springframework.test.web.servlet.client.EntityExchangeResult;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -29,11 +26,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
-@AutoConfigureTestRestTemplate
 public class MainControllerTests {
 
-    @Autowired
-    TestRestTemplate testRestTemplate;
     @Autowired
     RestTestClient restTestClient;
     MemoryAppender memoryAppender;
@@ -79,34 +73,29 @@ public class MainControllerTests {
 
     @Test
     public void postByIdReqParam() {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("id", "1");
 
-        MultiValueMap<String, Integer> map = new LinkedMultiValueMap<>();
-        map.add("id", 1);
-        HttpEntity<MultiValueMap<String, Integer>> entity = new HttpEntity<>(map, headers);
-
-        ResponseEntity<String> res = testRestTemplate.exchange("/test/req-param", HttpMethod.POST, entity, String.class);
-        assertNotNull(res);
-        assertNotNull(res.getBody());
-        assertEquals("Hello-1", res.getBody());
+        restTestClient.post().uri("/test/req-param")
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .body(map)
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class).isEqualTo("Hello-1");
         assertEquals(2, memoryAppender.getSize());
     }
 
     @Test
     public void postMultipart() throws IOException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("file", getTestFile());
-        HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 
-        ResponseEntity<String> res = testRestTemplate
-                .postForEntity("/test/req-file", requestEntity, String.class);
-        assertNotNull(res);
-        assertNotNull(res.getBody());
-        assertTrue(res.getStatusCode().is2xxSuccessful());
+        restTestClient.post().uri("/test/req-file")
+                .contentType(MediaType.MULTIPART_FORM_DATA)
+                .body(body)
+                .exchange()
+                .expectStatus().is2xxSuccessful()
+                .expectBody(String.class).value(res -> assertNotNull(res));
         assertEquals(2, memoryAppender.getSize());
     }
 

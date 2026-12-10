@@ -31,4 +31,12 @@ public class UniqueIDGenerator {
         MDC.put(correlationIdHeaderName, correlationId);
     }
 
+    public String getRequestIdHeaderName() {
+        return requestIdHeaderName;
+    }
+
+    public String getCorrelationIdHeaderName() {
+        return correlationIdHeaderName;
+    }
+
 }
