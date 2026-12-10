@@ -53,8 +53,8 @@ public class SpringLoggingFilter extends OncePerRequestFilter {
             final long startTime = System.currentTimeMillis();
             final SpringRequestWrapper wrappedRequest = new SpringRequestWrapper(request);
             LabelMarker marker = LabelMarker.of(() -> Map.of("audit", "true",
-                    "requestId", MDC.get("X-Request-ID"),
-                    "correlationId", MDC.get("X-Correlation-ID")));
+                    "requestId", MDC.get(generator.getRequestIdHeaderName()),
+                    "correlationId", MDC.get(generator.getCorrelationIdHeaderName())));
             if (logHeaders)
                 LOGGER.info(marker, "Request: method={}, uri={}, payload={}, headers={}, audit={}", wrappedRequest.getMethod(),
                         wrappedRequest.getRequestURI(), IOUtils.toString(wrappedRequest.getInputStream(),
@@ -64,8 +64,8 @@ public class SpringLoggingFilter extends OncePerRequestFilter {
                         wrappedRequest.getRequestURI(), IOUtils.toString(wrappedRequest.getInputStream(),
                         wrappedRequest.getCharacterEncoding()), true);
             final SpringResponseWrapper wrappedResponse = new SpringResponseWrapper(response);
-            wrappedResponse.setHeader("X-Request-ID", MDC.get("X-Request-ID"));
-            wrappedResponse.setHeader("X-Correlation-ID", MDC.get("X-Correlation-ID"));
+            wrappedResponse.setHeader(generator.getRequestIdHeaderName(), MDC.get(generator.getRequestIdHeaderName()));
+            wrappedResponse.setHeader(generator.getCorrelationIdHeaderName(), MDC.get(generator.getCorrelationIdHeaderName()));
 
             try {
                 chain.doFilter(wrappedRequest, wrappedResponse);
@@ -84,8 +84,8 @@ public class SpringLoggingFilter extends OncePerRequestFilter {
         LabelMarker marker = LabelMarker.of(() -> Map.of("responseTime", String.valueOf(duration),
                 "responseStatus", String.valueOf(overriddenStatus),
                 "audit", "true",
-                "requestId", MDC.get("X-Request-ID"),
-                "correlationId", MDC.get("X-Correlation-ID")));
+                "requestId", MDC.get(generator.getRequestIdHeaderName()),
+                "correlationId", MDC.get(generator.getCorrelationIdHeaderName())));
         if (logHeaders)
             LOGGER.info(marker, "Response({} ms): status={}, payload={}, headers={}, audit={}", duration,
                     overriddenStatus, IOUtils.toString(wrappedResponse.getContentAsByteArray(),

@@ -30,7 +30,6 @@ public class ReactiveSpringLoggingFilter implements WebFilter {
     private boolean logHeaders;
     private boolean useContentLength;
     private String requestIdHeaderName;
-    private String requestId;
 
     public ReactiveSpringLoggingFilter(
             UniqueIDGenerator generator,
@@ -55,6 +54,7 @@ public class ReactiveSpringLoggingFilter implements WebFilter {
             List<String> header = exchange.getRequest().getHeaders().get("Content-Length");
 
             List<String> requestIdList = exchange.getRequest().getHeaders().get(requestIdHeaderName);
+            final String requestId;
             if (requestIdList == null || requestIdList.size() == 0) {
                 requestId = UUID.randomUUID().toString();
             } else {

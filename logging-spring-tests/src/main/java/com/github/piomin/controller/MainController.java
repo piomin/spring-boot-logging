@@ -10,6 +10,11 @@ import java.io.IOException;
 @RequestMapping("/test")
 public class MainController {
 
+    @GetMapping("/error")
+    public String fail() {
+        throw new IllegalStateException("Test error");
+    }
+
     @GetMapping("/{id}")
     public String findById(@PathVariable("id") Integer id) {
         return "Hello-" + id;
