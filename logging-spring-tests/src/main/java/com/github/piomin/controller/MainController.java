@@ -11,7 +11,7 @@ import java.io.IOException;
 public class MainController {
 
     @GetMapping("/{id}")
-    public String findById(@PathVariable("id") Integer id) {
+    public String findById(@PathVariable Integer id) {
         return "Hello-" + id;
     }
 

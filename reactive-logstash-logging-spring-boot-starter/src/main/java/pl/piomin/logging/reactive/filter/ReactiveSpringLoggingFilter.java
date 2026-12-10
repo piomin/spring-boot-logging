@@ -72,6 +72,16 @@ public class ReactiveSpringLoggingFilter implements WebFilter {
                 }
             });
 
+            exchange.getFormData().subscribe(form -> {
+                if (!form.isEmpty()) {
+                    LOGGER.info("Request: id={}, method={}, uri={}, payload={}, audit={}", requestId,
+                            exchange.getRequest().getMethod(),
+                            exchange.getRequest().getURI().getPath(),
+                            form.toSingleValueMap(),
+                            value("audit", true));
+                }
+            });
+
             if (useContentLength && (header == null || header.get(0).equals("0"))) {
                 if (logHeaders)
                     LOGGER.info("Request: id={}, method={}, uri={}, payload={}, headers={}, audit={}", requestId,

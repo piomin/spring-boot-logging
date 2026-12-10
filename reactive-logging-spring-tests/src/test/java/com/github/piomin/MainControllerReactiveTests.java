@@ -100,7 +100,7 @@ public class MainControllerReactiveTests {
         assertFalse(memoryAppender.search("payload=1").isEmpty());
     }
 
-//    @Test
+    @Test
     public void postByIdReqParam() {
         MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
         formData.add("id", "1");
@@ -116,7 +116,7 @@ public class MainControllerReactiveTests {
 
         assertEquals("Hello-1", res);
         assertEquals(2, memoryAppender.getSize());
-        assertFalse(memoryAppender.search("payload=1").isEmpty());
+        assertFalse(memoryAppender.search("payload={id=1}").isEmpty());
     }
 
     @Test

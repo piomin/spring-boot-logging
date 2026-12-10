@@ -3,6 +3,7 @@ package com.github.piomin.controller;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.multipart.FilePart;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 @RestController
@@ -25,8 +26,8 @@ public class MainController {
     }
 
     @PostMapping(value = "/req-param", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-    public Mono<String> postWithIdRequest(@RequestParam("id") Integer id) {
-        return Mono.just("Hello-" + id);
+    public Mono<String> postWithIdRequest(ServerWebExchange exchange) {
+        return exchange.getFormData().map(form -> "Hello-" + form.getFirst("id"));
     }
 
     @PostMapping(value = "/form-data", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
