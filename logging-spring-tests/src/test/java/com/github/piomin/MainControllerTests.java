@@ -48,7 +48,7 @@ public class MainControllerTests {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 
     @Test
@@ -57,7 +57,7 @@ public class MainControllerTests {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("payload=id=1").isEmpty());
     }
 
@@ -67,7 +67,7 @@ public class MainControllerTests {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("payload=1").isEmpty());
     }
 
@@ -82,7 +82,7 @@ public class MainControllerTests {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 
     @Test
@@ -96,7 +96,7 @@ public class MainControllerTests {
                 .exchange()
                 .expectStatus().is2xxSuccessful()
                 .expectBody(String.class).value(res -> assertNotNull(res));
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 
     public Resource getTestFile() throws IOException {

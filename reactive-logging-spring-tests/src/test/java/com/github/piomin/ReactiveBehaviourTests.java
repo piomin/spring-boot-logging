@@ -49,6 +49,7 @@ class ReactiveBehaviourTests extends AbstractReactiveLoggingTests {
                 .exchange()
                 .expectStatus().is5xxServerError();
 
+        memoryAppender.waitForSize(2);
         assertFalse(memoryAppender.search("Request:").isEmpty());
         assertFalse(memoryAppender.search("status=500").isEmpty());
     }
@@ -66,7 +67,7 @@ class ReactiveBehaviourTests extends AbstractReactiveLoggingTests {
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("id=1").isEmpty());
         assertFalse(memoryAppender.search("name=test").isEmpty());
     }
@@ -90,6 +91,7 @@ class ReactiveBehaviourTests extends AbstractReactiveLoggingTests {
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("abc");
 
+        memoryAppender.waitForSize(4);
         assertFalse(memoryAppender.search("payload=a").isEmpty());
         assertFalse(memoryAppender.search("payload=b").isEmpty());
         assertFalse(memoryAppender.search("payload=c").isEmpty());

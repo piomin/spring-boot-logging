@@ -70,7 +70,7 @@ public class MainControllerReactiveTests {
                 .expectBody(String.class)
                 .returnResult().getResponseBody();
         assertEquals("Hello-1", res);
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 
     @Test
@@ -82,7 +82,7 @@ public class MainControllerReactiveTests {
                 .expectBody(String.class)
                 .returnResult().getResponseBody();
         assertEquals("Hello-1", res);
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("payload={id=1}").isEmpty());
     }
 
@@ -96,7 +96,7 @@ public class MainControllerReactiveTests {
                 .expectBody(String.class)
                 .returnResult().getResponseBody();
         assertEquals("Hello-1", res);
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("payload=1").isEmpty());
     }
 
@@ -115,7 +115,7 @@ public class MainControllerReactiveTests {
                 .returnResult().getResponseBody();
 
         assertEquals("Hello-1", res);
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("payload={id=1}").isEmpty());
     }
 
@@ -155,7 +155,7 @@ public class MainControllerReactiveTests {
         assertEquals(expectedResponse, res);
 
         // Verify logging
-        assertEquals(3, memoryAppender.getSize());
+        assertEquals(3, memoryAppender.waitForSize(3));
         assertFalse(memoryAppender.search("payload=").isEmpty());
     }
 }

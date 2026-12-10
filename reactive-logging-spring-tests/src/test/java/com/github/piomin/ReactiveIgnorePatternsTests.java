@@ -30,6 +30,6 @@ class ReactiveIgnorePatternsTests extends AbstractReactiveLoggingTests {
     void shouldStillLogOtherRequests() {
         webTestClient.get().uri("/test/{id}", 2).exchange().expectStatus().isOk();
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 }

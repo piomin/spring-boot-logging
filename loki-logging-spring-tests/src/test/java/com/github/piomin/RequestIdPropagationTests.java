@@ -26,7 +26,7 @@ class RequestIdPropagationTests extends AbstractLoggingTests {
                 .expectHeader().valueEquals("X-Request-ID", "req-1")
                 .expectHeader().valueEquals("X-Correlation-ID", "corr-1");
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         memoryAppender.getLoggedEvents().forEach(event -> {
             assertEquals("req-1", event.getMDCPropertyMap().get("X-Request-ID"));
             assertEquals("corr-1", event.getMDCPropertyMap().get("X-Correlation-ID"));
@@ -62,7 +62,7 @@ class RequestIdPropagationTests extends AbstractLoggingTests {
                 .exchange()
                 .expectStatus().is5xxServerError();
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("Request:").isEmpty());
         assertFalse(memoryAppender.search("status=500").isEmpty());
     }

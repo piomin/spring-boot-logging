@@ -22,7 +22,7 @@ class ReactiveLogHeadersTests extends AbstractReactiveLoggingTests {
                 .exchange()
                 .expectStatus().isOk();
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertTrue(memoryAppender.search("Request:").get(0).getFormattedMessage().contains("X-Custom"));
         assertTrue(memoryAppender.search("Response(").get(0).getFormattedMessage().contains("headers="));
     }

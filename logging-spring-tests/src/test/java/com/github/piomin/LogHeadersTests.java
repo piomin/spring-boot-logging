@@ -18,7 +18,7 @@ class LogHeadersTests extends AbstractLoggingTests {
                 .exchange()
                 .expectStatus().isOk();
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertFalse(memoryAppender.search("Request:").isEmpty());
         assertTrue(memoryAppender.search("Request:").get(0).getFormattedMessage().contains("headers="));
         assertTrue(memoryAppender.search("Request:").get(0).getFormattedMessage().contains("X-Custom"));

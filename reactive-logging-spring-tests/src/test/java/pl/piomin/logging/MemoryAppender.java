@@ -41,6 +41,23 @@ public class MemoryAppender extends ListAppender<ILoggingEvent> {
         return this.list.size();
     }
 
+    /**
+     * Waits (up to 5 seconds) until at least the given number of events is logged and returns the actual size.
+     * The response is logged on the server thread, so it may be written after the client has received it.
+     */
+    public int waitForSize(int expected) {
+        long deadline = System.currentTimeMillis() + 5000;
+        while (this.list.size() < expected && System.currentTimeMillis() < deadline) {
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        return this.list.size();
+    }
+
     public List<ILoggingEvent> getLoggedEvents() {
         return Collections.unmodifiableList(this.list);
     }

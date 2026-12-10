@@ -18,7 +18,7 @@ class IgnorePayloadTests extends AbstractLoggingTests {
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("Hello-1");
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
         assertTrue(memoryAppender.search("payload").isEmpty());
         assertFalse(memoryAppender.search("method=POST, uri=/test").isEmpty());
         assertFalse(memoryAppender.search("status=200").isEmpty());

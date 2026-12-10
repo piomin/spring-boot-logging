@@ -29,6 +29,6 @@ class IgnorePatternsTests extends AbstractLoggingTests {
                 .exchange()
                 .expectStatus().isOk();
 
-        assertEquals(2, memoryAppender.getSize());
+        assertEquals(2, memoryAppender.waitForSize(2));
     }
 }
